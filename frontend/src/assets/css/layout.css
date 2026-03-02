@@ -1,0 +1,29 @@
+@font-face {
+  font-family: "Graphik";
+  src: url("../fonts/GraphikCompact-Regular-Trial.woff") format("woff"),
+       url("../fonts/GraphikCompact-Regular-Trial.otf") format("opentype"),
+       url("../fonts/GraphikCompact-Regular-Trial.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  margin: 0;
+  font-family: "Graphik", sans-serif;
+  background-color: #f1f8fc;
+  color: #384050;
+}
+
+main {
+  padding: 20px;
+}
+
+h1, h2, h3 {
+  color: #00497c;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
