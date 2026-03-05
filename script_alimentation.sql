@@ -1,13 +1,6 @@
--- =====================================================
--- Script d'alimentation de la base
--- Projet : Trouve ton artisan
--- =====================================================
-
-USE trouve_ton_artisan;
-
--- =====================================================
--- Insertion des catégories
--- =====================================================
+-- ===============================
+-- CATEGORIES
+-- ===============================
 
 INSERT INTO categorie (nom) VALUES
 ('Alimentation'),
@@ -15,9 +8,9 @@ INSERT INTO categorie (nom) VALUES
 ('Fabrication'),
 ('Services');
 
--- =====================================================
--- Insertion des spécialités
--- =====================================================
+-- ===============================
+-- SPECIALITES
+-- ===============================
 
 INSERT INTO specialite (nom, categorie_id) VALUES
 ('Boucher', 1),
@@ -39,11 +32,9 @@ INSERT INTO specialite (nom, categorie_id) VALUES
 ('Toiletteur', 4),
 ('Webdesign', 4);
 
--- =====================================================
 -- Insertion des artisans
--- =====================================================
 
-INSERT INTO artisan 
+INSERT INTO artisan
 (nom, note, ville, a_propos, email, site_web, top, specialite_id)
 VALUES
 
