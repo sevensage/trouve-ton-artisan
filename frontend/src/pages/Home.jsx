@@ -10,9 +10,7 @@ function Home() {
     axios
       .get("https://trouve-ton-artisan-lk5z.onrender.com/api/artisans")
       .then((res) => {
-        const top = res.data
-          .filter((a) => a.top === true)
-          .slice(0, 3);
+        const top = res.data.slice(0, 3);
 
         setTopArtisans(top);
       })

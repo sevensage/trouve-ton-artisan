@@ -14,7 +14,7 @@ const specialiteRoutes = require("./routes/specialite.routes");
 const app = express();
 
 // ========================
-// 🛡 Sécurité
+// 🛡 Sécurité headers
 // ========================
 app.use(helmet());
 
@@ -30,15 +30,34 @@ const limiter = rateLimit({
 app.use(limiter);
 
 // ========================
-// 🛡 CORS
+// 🛡 CORS (CORRIGÉ)
 // ========================
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://trouve-ton-artisan.vercel.app"
+];
+
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://trouve-ton-artisan.vercel.app"
-  ],
+  origin: function (origin, callback) {
+
+    // autorise les requêtes sans origin (Postman etc.)
+    if (!origin) return callback(null, true);
+
+    // localhost ou domaine principal
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    // autorise tous les sous-domaines vercel
+    if (origin.endsWith(".vercel.app")) {
+      return callback(null, true);
+    }
+
+    return callback(new Error("Not allowed by CORS"));
+  },
   methods: ["GET", "POST"],
-  allowedHeaders: ["Content-Type"]
+  allowedHeaders: ["Content-Type"],
+  credentials: true
 }));
 
 // ========================
