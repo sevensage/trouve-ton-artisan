@@ -8,7 +8,7 @@ const Categorie = db.Categorie;
 const { Op } = require("sequelize");
 
 // ===================================
-// 📂 LISTE DES CATEGORIES (POUR LE MENU)
+// 📂 LISTE DES CATEGORIES (pour menu header)
 // ===================================
 router.get("/categories", async (req, res) => {
   try {
@@ -28,6 +28,7 @@ router.get("/categories", async (req, res) => {
 // ===================================
 router.get("/search/:motcle", async (req, res) => {
   try {
+
     const { motcle } = req.params;
 
     const artisans = await Artisan.findAll({
@@ -62,6 +63,7 @@ router.get("/search/:motcle", async (req, res) => {
 // ===================================
 router.get("/categorie/:nom", async (req, res) => {
   try {
+
     const { nom } = req.params;
 
     const artisans = await Artisan.findAll({
@@ -90,10 +92,11 @@ router.get("/categorie/:nom", async (req, res) => {
 });
 
 // ===================================
-// 📄 LISTE COMPLETE DES ARTISANS
+// 📄 LISTE COMPLETE
 // ===================================
 router.get("/", async (req, res) => {
   try {
+
     const artisans = await Artisan.findAll({
       include: [
         {
@@ -121,6 +124,7 @@ router.get("/", async (req, res) => {
 // ===================================
 router.get("/:id", async (req, res) => {
   try {
+
     const artisan = await Artisan.findByPk(req.params.id, {
       include: [
         {

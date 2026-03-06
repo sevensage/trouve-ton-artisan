@@ -8,18 +8,18 @@ const rateLimit = require("express-rate-limit");
 const db = require("./models");
 
 const categorieRoutes = require("./routes/categorie.routes");
-const artisanRoutes = require("./routes/artisans");
+const artisanRoutes = require("./routes/artisan.routes");
 const specialiteRoutes = require("./routes/specialite.routes");
 
 const app = express();
 
 // ========================
-// 🛡 SECURITE HEADERS
+// 🛡 Sécurité
 // ========================
 app.use(helmet());
 
 // ========================
-// 🛡 RATE LIMIT
+// 🛡 Rate limit
 // ========================
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -55,19 +55,21 @@ app.use("/api/specialites", specialiteRoutes);
 // ROUTE TEST
 // ========================
 app.get("/", (req, res) => {
-  res.send("API Trouve Ton Artisan OK");
+  res.send("API Trouve ton artisan OK");
 });
 
+// ========================
+// PORT
 // ========================
 const PORT = process.env.PORT || 3001;
 
 // ========================
-// DB + SERVER START
+// DATABASE
 // ========================
 db.sequelize.sync().then(() => {
 
   app.listen(PORT, () => {
-    console.log(`🚀 Serveur lancé sur http://localhost:${PORT}`);
+    console.log(`🚀 Serveur lancé sur le port ${PORT}`);
   });
 
 });
