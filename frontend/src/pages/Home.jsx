@@ -8,12 +8,15 @@ function Home() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3001/api/artisans")
+      .get("https://trouve-ton-artisan-lk5z.onrender.com/api/artisans")
       .then((res) => {
-        const top = res.data.filter(a => a.top === true).slice(0, 3);
+        const top = res.data
+          .filter((a) => a.top === true)
+          .slice(0, 3);
+
         setTopArtisans(top);
       })
-      .catch((err) => console.error(err));
+      .catch((err) => console.error("Erreur API :", err));
   }, []);
 
   return (
@@ -49,4 +52,3 @@ function Home() {
 }
 
 export default Home;
-

@@ -18,7 +18,7 @@ function ArtisanDetail() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:3001/api/artisans/${id}`)
+      .get(`https://trouve-ton-artisan-lk5z.onrender.com/api/artisans/${id}`)
       .then((res) => setArtisan(res.data))
       .catch((err) => console.error(err));
   }, [id]);
@@ -31,7 +31,7 @@ function ArtisanDetail() {
     e.preventDefault();
     try {
       await axios.post(
-        `http://localhost:3001/api/artisans/${id}/contact`,
+        `https://trouve-ton-artisan-lk5z.onrender.com/api/artisans/${id}/contact`,
         form
       );
       setStatus("Message envoyé avec succès !");
@@ -60,7 +60,7 @@ function ArtisanDetail() {
         <h1>{artisan.nom}</h1>
 
         <img
-          src={defaultImage}
+          src={artisan.image || defaultImage}
           alt={artisan.nom}
           className="artisan-image"
         />

@@ -12,7 +12,7 @@ function Header() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3001/api/categories")
+      .get("https://trouve-ton-artisan-lk5z.onrender.com/api/artisans/categories")
       .then((res) => setCategories(res.data))
       .catch((err) => console.error(err));
   }, []);

@@ -8,7 +8,7 @@ function ArtisanPage() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:3001/artisans/${id}`)
+      .get(`https://trouve-ton-artisan-lk5z.onrender.com/api/artisans/${id}`)
       .then((res) => setArtisan(res.data))
       .catch((err) => console.error(err));
   }, [id]);

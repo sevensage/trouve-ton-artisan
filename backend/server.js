@@ -1,4 +1,5 @@
 require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -7,32 +8,35 @@ const rateLimit = require("express-rate-limit");
 const db = require("./models");
 
 const categorieRoutes = require("./routes/categorie.routes");
-const artisanRoutes = require("./routes/artisan.routes");
+const artisanRoutes = require("./routes/artisans");
 const specialiteRoutes = require("./routes/specialite.routes");
 
 const app = express();
 
 // ========================
-// 🛡 HELMET (sécurité headers)
+// 🛡 SECURITE HEADERS
 // ========================
 app.use(helmet());
 
 // ========================
-// 🛡 RATE LIMITING
+// 🛡 RATE LIMIT
 // ========================
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // 100 requêtes max par IP
+  windowMs: 15 * 60 * 1000,
+  max: 100,
   message: "Trop de requêtes, veuillez réessayer plus tard."
 });
 
 app.use(limiter);
 
 // ========================
-// 🛡 CORS sécurisé
+// 🛡 CORS
 // ========================
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: [
+    "http://localhost:5173",
+    "https://trouve-ton-artisan.vercel.app"
+  ],
   methods: ["GET", "POST"],
   allowedHeaders: ["Content-Type"]
 }));
@@ -48,18 +52,23 @@ app.use("/api/artisans", artisanRoutes);
 app.use("/api/specialites", specialiteRoutes);
 
 // ========================
-// ROUTE TEST (optionnel debug)
+// ROUTE TEST
 // ========================
-app.get("/test", (req, res) => {
-  res.send("SERVEUR OK");
+app.get("/", (req, res) => {
+  res.send("API Trouve Ton Artisan OK");
 });
 
 // ========================
 const PORT = process.env.PORT || 3001;
 
+// ========================
+// DB + SERVER START
+// ========================
 db.sequelize.sync().then(() => {
+
   app.listen(PORT, () => {
     console.log(`🚀 Serveur lancé sur http://localhost:${PORT}`);
   });
+
 });
 

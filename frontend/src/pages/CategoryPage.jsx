@@ -10,7 +10,7 @@ function CategoryPage() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:3001/api/artisans/categorie/${nom}`)
+      .get(`https://trouve-ton-artisan-lk5z.onrender.com/api/artisans/categorie/${nom}`)
       .then((res) => setArtisans(res.data))
       .catch((err) => console.error(err));
   }, [nom]);
@@ -35,4 +35,3 @@ function CategoryPage() {
 }
 
 export default CategoryPage;
-

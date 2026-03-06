@@ -8,6 +8,22 @@ const Categorie = db.Categorie;
 const { Op } = require("sequelize");
 
 // ===================================
+// 📂 LISTE DES CATEGORIES (POUR LE MENU)
+// ===================================
+router.get("/categories", async (req, res) => {
+  try {
+    const categories = await Categorie.findAll({
+      attributes: ["id", "nom"]
+    });
+
+    res.json(categories);
+
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// ===================================
 // 🔎 RECHERCHE
 // ===================================
 router.get("/search/:motcle", async (req, res) => {
@@ -35,13 +51,14 @@ router.get("/search/:motcle", async (req, res) => {
     });
 
     res.json(artisans);
+
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 });
 
 // ===================================
-// 📂 FILTRE PAR CATEGORIE (CORRIGÉ)
+// 📂 FILTRE PAR CATEGORIE
 // ===================================
 router.get("/categorie/:nom", async (req, res) => {
   try {
@@ -66,13 +83,14 @@ router.get("/categorie/:nom", async (req, res) => {
     });
 
     res.json(artisans);
+
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 });
 
 // ===================================
-// 📄 LISTE COMPLETE
+// 📄 LISTE COMPLETE DES ARTISANS
 // ===================================
 router.get("/", async (req, res) => {
   try {
@@ -92,6 +110,7 @@ router.get("/", async (req, res) => {
     });
 
     res.json(artisans);
+
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

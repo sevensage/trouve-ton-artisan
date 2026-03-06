@@ -9,7 +9,7 @@ function SearchPage() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:3001/api/artisans/search/${nom}`)
+      .get(`https://trouve-ton-artisan-lk5z.onrender.com/api/artisans/${nom}`)
       .then((res) => setArtisans(res.data))
       .catch((err) => console.error(err));
   }, [nom]);
